@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareerCompass — AI Career Guidance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <!-- Ambient Background -->
+    <div class="ambient">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="logo-text">CareerCompass</span>
+            </div>
+            <button class="new-chat-btn" onclick="startNewChat()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+                New Chat
+            </button>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="section-label">Quick Topics</p>
+            <div class="topic-chips" id="suggestionChips"></div>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="section-label">Explore</p>
+            <nav class="sidebar-nav">
+                <a class="nav-item active" href="#" onclick="setTopic('resume')">
+                    <span class="nav-icon">📄</span> Resume & CV
+                </a>
+                <a class="nav-item" href="#" onclick="setTopic('interview')">
+                    <span class="nav-icon">🎯</span> Interviews
+                </a>
+                <a class="nav-item" href="#" onclick="setTopic('salary')">
+                    <span class="nav-icon">💰</span> Salary & Negotiation
+                </a>
+                <a class="nav-item" href="#" onclick="setTopic('skills')">
+                    <span class="nav-icon">🛠️</span> Skills & Learning
+                </a>
+                <a class="nav-item" href="#" onclick="setTopic('career_change')">
+                    <span class="nav-icon">🔄</span> Career Transitions
+                </a>
+                <a class="nav-item" href="#" onclick="setTopic('networking')">
+                    <span class="nav-icon">🤝</span> Networking
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-stats">
+            <div class="stat-card">
+                <span class="stat-num" id="statConvs">—</span>
+                <span class="stat-label">Conversations</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num" id="statMsgs">—</span>
+                <span class="stat-label">Questions Answered</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="main">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div class="topbar-info">
+                <span class="topbar-title">AI Career Advisor</span>
+                <span class="topbar-status">
+                    <span class="status-dot"></span> Online
+                </span>
+            </div>
+            <div class="nlp-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+                NLP Powered
+            </div>
+        </header>
+
+        <!-- Chat Container -->
+        <div class="chat-container" id="chatContainer">
+            <!-- Welcome Screen -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-content">
+                    <div class="welcome-avatar">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h1 class="welcome-heading">Your Career Journey<br/>Starts Here</h1>
+                    <p class="welcome-sub">Powered by AI + NLP • Personalized guidance • Real advice</p>
+                    <div class="welcome-cards" id="welcomeCards"></div>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div class="messages" id="messages"></div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-area">
+            <div class="input-wrapper">
+                <div class="nlp-tags" id="nlpTags"></div>
+                <div class="input-row">
+                    <textarea
+                        id="messageInput"
+                        class="message-input"
+                        placeholder="Ask anything about your career..."
+                        rows="1"
+                        onkeydown="handleKeyDown(event)"
+                        oninput="autoResize(this)"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <p class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
